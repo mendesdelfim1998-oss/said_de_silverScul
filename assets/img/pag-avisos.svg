@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Altifalante dos avisos da escola">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2a4a"/><stop offset="1" stop-color="#1f9bd6"/></linearGradient>
+<pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#ffffff" opacity=".16"/></pattern>
+</defs>
+<rect width="1200" height="520" fill="url(#bg)"/>
+<rect width="1200" height="520" fill="url(#dots)"/>
+<circle cx="1080" cy="100" r="180" fill="#ffffff" opacity=".08"/>
+<circle cx="110" cy="430" r="150" fill="#f6c400" opacity=".16"/>
+<rect x="170" y="150" width="200" height="250" rx="14" fill="#ffffff" opacity=".14" transform="rotate(-5 270 275)"/>
+<rect x="830" y="150" width="200" height="250" rx="14" fill="#ffffff" opacity=".14" transform="rotate(5 930 275)"/>
+<circle cx="270" cy="190" r="10" fill="#f6c400"/><circle cx="930" cy="190" r="10" fill="#f6c400"/>
+<g stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".55"><path d="M205 240h130M205 285h130M205 330h90M865 240h130M865 285h130M865 330h90"/></g>
+<g transform="translate(450,110) scale(12.5)" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+</g>
+<path d="M0 452C280 408 520 492 800 452S1140 424 1200 436v84H0z" fill="#ffffff" opacity=".14"/>
+</svg>

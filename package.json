@@ -1,0 +1,6 @@
+{
+  "name": "silver-school-site",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": { "dev": "vercel dev" }
+}

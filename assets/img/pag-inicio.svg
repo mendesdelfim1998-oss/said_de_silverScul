@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Escola com bolhas de conversa em várias línguas">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2a4a"/><stop offset="1" stop-color="#1f9bd6"/></linearGradient>
+<pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#ffffff" opacity=".16"/></pattern>
+</defs>
+<rect width="1200" height="520" fill="url(#bg)"/>
+<rect width="1200" height="520" fill="url(#dots)"/>
+<circle cx="1050" cy="90" r="190" fill="#ffffff" opacity=".08"/>
+<circle cx="120" cy="440" r="160" fill="#f6c400" opacity=".16"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<rect x="150" y="110" width="210" height="74" rx="20" fill="#ffffff"/>
+<path d="M210 184l-8 34 52-34z" fill="#ffffff"/>
+<text x="255" y="158" text-anchor="middle" font-size="36" fill="#0f2a4a">Olá!</text>
+<rect x="820" y="90" width="230" height="74" rx="20" fill="#f6c400"/>
+<path d="M980 164l10 34-56-34z" fill="#f6c400"/>
+<text x="935" y="138" text-anchor="middle" font-size="34" fill="#14233a">Bonjour!</text>
+<rect x="850" y="330" width="210" height="74" rx="20" fill="#ffffff" opacity=".92"/>
+<path d="M900 404l-6 32 48-32z" fill="#ffffff" opacity=".92"/>
+<text x="955" y="377" text-anchor="middle" font-size="36" fill="#0f2a4a">Hello!</text>
+</g>
+<g transform="translate(456,96) scale(12)" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4-2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8l4 2"/><path d="M18 5v17"/><path d="m4 6 8-4 8 4"/><path d="M6 22v-4"/><path d="M18 22v-4"/><path d="m8 6 4-2 4 2"/><path d="M12 2v2"/>
+</g>
+<circle cx="600" cy="422" r="14" fill="#f6c400"/>
+<path d="M0 452C280 408 520 492 800 452S1140 424 1200 436v84H0z" fill="#ffffff" opacity=".14"/>
+</svg>

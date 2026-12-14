@@ -1,0 +1,6 @@
+includes/
+database/
+fotos/
+node_modules/
+.vercel/
+DEPLOY_VERCEL.md
