@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="pt"><head><meta charset="utf-8"><title>Silver School – Centro de Formação Linguística</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a4a">
 <meta name="description" content="Cursos de Português, Francês, Inglês e Informática. Faça a sua matrícula ou agende uma visita.">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
