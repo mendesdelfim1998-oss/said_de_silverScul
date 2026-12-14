@@ -1,7 +1,10 @@
 // Vercel Serverless: GET /api/dados — mesmos dados que api/dados.php (PHP/WAMP local)
 // Com DATABASE_URL (Neon Postgres) lê da base; sem ela, usa lib/seed.json (instantâneo atual do site).
 let seed = {};
-try { seed = require('../lib/seed.json'); } catch (e) { seed = { cfg: {}, cursos: [], avisos: [] }; }
+try { seed = require('../lib/seed.json'); } catch (e) {
+  try { seed = JSON.parse(require('fs').readFileSync(require('path').join(process.cwd(), 'lib', 'seed.json'), 'utf8')); }
+  catch (e2) { seed = { cfg: {}, cursos: [], avisos: [] }; }
+}
 
 async function neon(query, params = []) {
   const url = process.env.DATABASE_URL;
