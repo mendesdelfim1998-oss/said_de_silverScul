@@ -1,4 +1,8 @@
 *.php
+api/*.php
+admin/*.php
+php-api/
+index.php
 includes/
 database/
 fotos/

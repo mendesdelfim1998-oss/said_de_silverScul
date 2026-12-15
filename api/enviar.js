@@ -1,4 +1,4 @@
-// Vercel Serverless: POST /api/enviar — mesma validação que api/enviar.php (PHP/WAMP local)
+// Vercel Serverless: POST /api/enviar — mesma validação que php-api/enviar.php (PHP/WAMP local)
 // Grava a inscrição no Neon (DATABASE_URL). Sem DATABASE_URL responde ok sem persistir (modo demonstração).
 let ultimo = 0; // limite simples de 15s entre envios (por instância serverless)
 

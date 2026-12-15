@@ -1,4 +1,4 @@
-// Vercel Serverless: GET /api/dados — mesmos dados que api/dados.php (PHP/WAMP local)
+// Vercel Serverless: GET /api/dados — mesmos dados que php-api/dados.php (PHP/WAMP local)
 // Com DATABASE_URL (Neon Postgres) lê da base; sem ela, usa lib/seed.json (instantâneo atual do site).
 let seed = {};
 try { seed = require('../lib/seed.json'); } catch (e) {

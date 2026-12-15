@@ -99,4 +99,4 @@
  </div>
  <ol class="pl-lista" id="capLista" hidden></ol>
 </div>
-<script>window.INIT=<?= $init ?>;</script><script src="assets/js/app.js?v=14"></script></body></html>
+<script>window.INIT=<?= $init ?>;</script><script src="assets/js/app.js?v=15"></script></body></html>

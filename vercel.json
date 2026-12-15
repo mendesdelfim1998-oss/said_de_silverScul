@@ -3,6 +3,8 @@
   "rewrites": [
     { "source": "/api/dados.php", "destination": "/api/dados" },
     { "source": "/api/enviar.php", "destination": "/api/enviar" },
+    { "source": "/php-api/dados.php", "destination": "/api/dados" },
+    { "source": "/php-api/enviar.php", "destination": "/api/enviar" },
     { "source": "/index.php", "destination": "/index.html" },
     { "source": "/admin/login.php", "destination": "/admin-aviso.html" },
     { "source": "/admin", "destination": "/admin-aviso.html" },

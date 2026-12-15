@@ -8,7 +8,7 @@ Site público (cursos, avisos, matrícula, agendamento de visita) com painel da 
 4. Abra `http://localhost/silver-school-site/` e depois `/admin/login.php`: no primeiro acesso cria o administrador.
 
 ## Estrutura
-index.php · api/ (dados.php, enviar.php) · admin/ (login, painel, api) · includes/ · assets/ · database/schema.sql
+index.php · php-api/ (dados.php, enviar.php — PHP local) · api/ (dados.js, enviar.js — Serverless Vercel) · admin/ (login, painel, api) · includes/ · assets/ · database/schema.sql
 
 ## Vercel (online)
 Site público pronto para a Vercel: `index.html` estático + Serverless Functions (`api/dados.js`, `api/enviar.js`) com Neon Postgres opcional (`DATABASE_URL`). Passo-a-passo completo em **DEPLOY_VERCEL.md**. O painel da equipa continua na versão PHP/WAMP local.

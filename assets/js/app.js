@@ -147,7 +147,7 @@ $('czap').addEventListener('click',()=>{const c=contactoWhats();if(c){baixarPdfM
 $('cemail').addEventListener('click',()=>{const c=contactoWhats();if(c){baixarPdfMatricula();location.href=c.mail}});
 $('f').addEventListener('submit',async e=>{e.preventDefault();const f=$('f');
  if(!f.reportValidity())return;const o=Object.fromEntries(new FormData(f));o.tipo=T;$('sb').disabled=true;
- try{let r=await fetch(API('enviar'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});if(r.status===404)r=await fetch(API('enviar').endsWith('.php')?'api/enviar':'api/enviar.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});const j=await r.json();
+ try{let r=await fetch(API('enviar'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});if(r.status===404)r=await fetch(API('enviar').endsWith('.php')?'api/enviar':'php-api/enviar.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});const j=await r.json();
   if(r.ok){const c=contactoWhats();f.reset();const m=$('msg');m.className='ok';m.innerHTML=c?('Pedido enviado à escola. Ao enviar por WhatsApp/email descarrega a ficha em PDF para anexar: <a href="'+c.url+'" target="_blank" rel="noopener" onclick="baixarPdfMatricula()"><b>WhatsApp com PDF</b></a> · <a href="'+c.mail+'" onclick="baixarPdfMatricula()"><b>email com PDF</b></a>'):'Pedido enviado. A escola entrará em contacto consigo.'}else say(j.erro||'Não foi possível enviar.',1)}
  catch(x){say('Sem ligação. Tente de novo ou use os contactos.',1)}$('sb').disabled=false});
 render(window.INIT);last=JSON.stringify(window.INIT);setTab('matricula');
@@ -156,8 +156,8 @@ addEventListener('popstate',()=>showPage(location.hash.slice(1)||'inicio',false)
 addEventListener('hashchange',()=>showPage(location.hash.slice(1)||'inicio',false));
 showPage(PAGINAS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio',false);
 // Atualização em tempo real: consulta alterações a cada 8 segundos
-const API=n=>(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'api/'+n+'.php':'api/'+n; // WAMP local = PHP; Vercel = Serverless
-const fetchDados=async()=>{try{const r=await fetch(API('dados'),{cache:'no-store'});if(!r.ok)throw 0;return await r.json()}catch(e){return await(await fetch(API('dados').endsWith('.php')?'api/dados':'api/dados.php',{cache:'no-store'})).json()}};
+const API=n=>(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'php-api/'+n+'.php':'api/'+n; // WAMP local = PHP (php-api/); Vercel = Serverless (api/)
+const fetchDados=async()=>{try{const r=await fetch(API('dados'),{cache:'no-store'});if(!r.ok)throw 0;return await r.json()}catch(e){return await(await fetch(API('dados').endsWith('.php')?'api/dados':'php-api/dados.php',{cache:'no-store'})).json()}};
 setInterval(async()=>{if(document.hidden)return;try{const d=await fetchDados();const s=JSON.stringify(d);if(s!==last){last=s;render(d)}}catch(e){}},8000);
 
 // --- Leitor profissional em voz alta: leitura dividida por capítulos (página a página) ---
