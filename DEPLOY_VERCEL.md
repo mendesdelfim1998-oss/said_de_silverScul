@@ -10,12 +10,25 @@ O site tem duas versões que partilham os mesmos `assets/`:
 
 O `assets/js/app.js` tenta primeiro `/api/dados` e `/api/enviar` e, se não existirem (404 no PHP local), usa as versões `.php`. Assim o mesmo código funciona nos dois sítios.
 
+## Onde ficam guardadas as matrículas?
+
+- **WAMP local:** tabela `inscricoes` do MySQL — ver no painel da equipa (Pedidos recebidos).
+- **Vercel (online):** tabela `inscricoes` do **Neon** — **só depois** de ligares a `DATABASE_URL` (passos abaixo). Sem ela, o envio responde “recebido”, mas **não guarda nada** (a página passa a avisar isso mesmo) e a escola só recebe pela ficha em PDF via WhatsApp/email.
+
+## Ligar a base de dados Neon (5 minutos, grátis, uma vez)
+
+1. Abre <https://console.neon.tech> → entra com Google/GitHub → **Create project** (nome `silver-school`, região mais próxima, ex.: Frankfurt) → **Create**.
+2. No painel do projeto, abre **SQL Editor** → cola **todo** o conteúdo do ficheiro `database/neon-schema.sql` deste repositório → **Run**. (Cria as tabelas `config`, `cursos`, `avisos`, `inscricoes` já com os textos e contactos atuais.)
+3. Vai a **Dashboard → Connection string** (ou *Connect*) → escolhe **Pooled connection**, driver “psycopg2” → copia o texto completo (começa por `postgresql://…`).
+4. Na **Vercel**: projeto → **Settings → Environment Variables** → nome `DATABASE_URL`, valor = texto copiado, ambiente **Production** → Save.
+5. **Deployments → ⋯ → Redeploy** (sem cache de build).
+6. Testa: submete o formulário no site online → no Neon, SQL Editor: `SELECT nome, telefone, curso, criado FROM inscricoes ORDER BY criado DESC LIMIT 5;` — a matrícula tem de aparecer.
+
 ## Passos (uma vez)
 
-1. **Base de dados Neon (grátis):** criar projeto em <https://console.neon.tech> → SQL Editor → colar e correr `database/neon-schema.sql` → copiar a *connection string* (driver `psycopg2`/`-pooler` também serve).
-2. **Importar na Vercel:** <https://vercel.com/new> → importar esta pasta/repositório → Framework “Other” → Deploy. Sem a variável do passo 3 o site continua a funcionar com os dados de `lib/seed.json`, mas os envios não ficam guardados.
-3. **Variável de ambiente:** Settings → Environment Variables → `DATABASE_URL` = connection string do Neon (Production). Redeploy.
-4. **Domínio (opcional):** Settings → Domains → adicionar o domínio da escola.
+1. **Importar na Vercel:** <https://vercel.com/new> → importar este repositório → Framework “Other” → Deploy.
+2. **Variável de ambiente:** a `DATABASE_URL` do Neon (passos acima). Sem ela, o site usa os dados de `lib/seed.json`, mas os envios não ficam guardados.
+3. **Domínio (opcional):** Settings → Domains → adicionar o domínio da escola.
 
 ## Atualizar o site depois
 
