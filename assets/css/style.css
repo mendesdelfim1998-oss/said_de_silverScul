@@ -198,9 +198,11 @@ footer .ic-h{background:rgba(246,196,0,.16);color:var(--am)}
 .foot-bar .assinatura b{color:var(--am);font-family:'Bricolage Grotesque';letter-spacing:.02em}
 /* Foto dos alunos por baixo do título/logótipo no hero */
 /* Foto dos alunos como fundo das palavras do título */
-.titulo-foto{margin:0 0 20px;max-width:560px;padding:36px 28px;border-radius:20px;background:linear-gradient(rgba(6,16,30,.66),rgba(6,16,30,.48)),url('../img/alunos-silver-school.jpg') center 28%/cover no-repeat;box-shadow:0 16px 36px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18)}
-.titulo-foto h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55);margin:0}
-@media(max-width:560px){.titulo-foto{padding:28px 20px}}
+.titulo-foto{margin:0;grid-column:1/-1;position:relative;min-height:400px;display:flex;align-items:center;padding:64px 176px 64px 40px;border-radius:24px;background:linear-gradient(90deg,rgba(6,16,30,.74) 0%,rgba(6,16,30,.46) 55%,rgba(6,16,30,.20) 100%),url('../img/alunos-silver-school.jpg') center 24%/cover no-repeat;box-shadow:0 20px 44px rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.18)}
+.titulo-foto h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55);margin:0;max-width:680px}
+.titulo-foto img.titulo-logo{position:absolute;top:24px;right:24px;width:118px;height:118px;max-width:118px;object-fit:cover;border-radius:50%;border:4px solid var(--am);background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.hero-txt{grid-column:1/-1}
+@media(max-width:760px){.titulo-foto{min-height:320px;padding:52px 24px 44px}.titulo-foto img.titulo-logo{width:84px;height:84px;max-width:84px;top:14px;right:14px}}
 /* Cartaz vertical (Matrícula): inteiro e legível, sem corte */
 .pag-img.poster{width:auto;max-width:100%;height:auto;max-height:580px;object-fit:contain;margin-inline:auto;background:#fff}
 @media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
