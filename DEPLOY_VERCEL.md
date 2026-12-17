@@ -43,6 +43,20 @@ O `assets/js/app.js` tenta primeiro `/api/dados` e `/api/enviar` e, se não exis
 - Sem `DATABASE_URL`, `POST /api/enviar` responde sucesso sem persistir (modo demonstração) — configurar a variável para produção.
 - Envio por WhatsApp/email com PDF: o download do PDF e a abertura do WhatsApp/email são 100% no navegador, funcionam igual na Vercel.
 
+## Plano recomendado: teste grátis → pago acessível (mesmo sítio)
+
+| Fase | Onde | Custo* | O que tens |
+|---|---|---|---|
+| **Teste (começar hoje)** | Vercel Hobby + **Neon Free** | **$0** | Site online + matrículas guardadas no Neon (0,5 GB — milhares de registos; a base “dorme” sem uso e acorda sozinha em segundos) |
+| **Produção acessível** | Vercel Hobby (continua $0) + **Neon Launch** | **~$19/projeto/mês** | Mesma base, mesma `DATABASE_URL`, zero migração: escala automática, sem pausas, backups com recuperação no tempo |
+| (só se precisares) | Vercel Pro | ~$20/utilizador/mês | Logs avançados, SSO, mais uso — não é preciso para o site público |
+
+\* Preços de referência dos planos públicos à data da escrita; confirmar nos sites oficiais (console.neon.tech/pricing, vercel.com/pricing).
+
+**Recomendação:** fica no **Neon + Vercel** do teste à produção — quando pagares, é só ativar o plano no mesmo projeto Neon; o código e o endereço da base não mudam.
+
+Alternativa tudo-em-um (PHP + MySQL + painel online): alojamento partilhado tipo Hostinger (~2–3 €/mês em promoção inicial, renovação mais cara) corre a versão PHP/WAMP tal como está, com o painel da equipa incluído. É mais barato de entrada, mas exige manter esse segundo ambiente em vez da Vercel — por isso, para **um só sítio** do teste à produção, Neon + Vercel é a escolha.
+
 ## Teste local da versão Vercel
 
 ```bash

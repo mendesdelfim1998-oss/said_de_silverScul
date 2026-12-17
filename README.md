@@ -11,7 +11,7 @@ Site público (cursos, avisos, matrícula, agendamento de visita) com painel da 
 index.php · php-api/ (dados.php, enviar.php — PHP local) · api/ (dados.js, enviar.js — Serverless Vercel) · admin/ (login, painel, api) · includes/ · assets/ · database/schema.sql
 
 ## Vercel (online)
-Site público pronto para a Vercel: `index.html` estático + Serverless Functions (`api/dados.js`, `api/enviar.js`) com Neon Postgres (`DATABASE_URL`) para guardar as matrículas enviadas online. Passo-a-passo completo em **DEPLOY_VERCEL.md**. O painel da equipa continua na versão PHP/WAMP local.
+Site público pronto para a Vercel: `index.html` estático + Serverless Functions (`api/dados.js`, `api/enviar.js`) com Neon Postgres (`DATABASE_URL`) para guardar as matrículas enviadas online — **teste grátis (Vercel Hobby + Neon Free) e plano pago acessível no mesmo sítio, sem migração**. Passo-a-passo completo em **DEPLOY_VERCEL.md**. O painel da equipa continua na versão PHP/WAMP local.
 
 ## Produção
 Use HTTPS, senha forte e um utilizador MySQL próprio (não root). A criação de administrador só aparece enquanto não existir nenhum utilizador.
