@@ -1,6 +1,19 @@
 // Vercel Serverless: POST /api/enviar — mesma validação que php-api/enviar.php (PHP/WAMP local)
 // Grava a inscrição no Neon (DATABASE_URL). Sem DATABASE_URL responde ok sem persistir (modo demonstração).
-let ultimo = 0; // limite simples de 15s entre envios (por instância serverless)
+const ultimos = new Map(); // limite de 15s entre envios, por IP (não bloqueia outros utilizadores)
+
+function ipDe(req) {
+  const f = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '';
+  const s = Array.isArray(f) ? f.join(',') : String(f);
+  return (s.split(',')[0] || '').trim() || (req.socket && req.socket.remoteAddress) || 'anon';
+}
+
+function limitado(ip) {
+  const agora = Date.now();
+  for (const [k, t] of ultimos) { if (agora - t >= 15000) ultimos.delete(k); }
+  const t = ultimos.get(ip);
+  return !!t && agora - t < 15000;
+}
 
 async function neon(query, params = []) {
   const url = process.env.DATABASE_URL;
@@ -33,7 +46,6 @@ module.exports = async (req, res) => {
   if ((req.method || 'GET') !== 'POST') return send(res, 405, { erro: 'metodo' });
   const i = await lerBody(req);
   if (i.site) return send(res, 200, { ok: true }); // honeypot, como no PHP
-  if (Date.now() - ultimo < 15000) return send(res, 429, { erro: 'Aguarde alguns segundos antes de enviar de novo.' });
   const t = i.tipo === 'visita' ? 'visita' : 'matricula';
   const nome = String(i.nome || '').trim();
   const tel = String(i.telefone || '').trim();
@@ -49,7 +61,9 @@ module.exports = async (req, res) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < hoje || !/^\d{2}:\d{2}$/.test(h))
       return send(res, 422, { erro: 'Escolha uma data (a partir de hoje) e uma hora.' });
   }
-  ultimo = Date.now();
+  const ip = ipDe(req);
+  if (limitado(ip)) return send(res, 429, { erro: 'Aguarde alguns segundos antes de enviar de novo.' });
+  ultimos.set(ip, Date.now());
   if (!process.env.DATABASE_URL) return send(res, 200, { ok: true, guardado: false });
   try {
     await neon(

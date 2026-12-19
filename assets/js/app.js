@@ -69,29 +69,51 @@ function render(d){
  // Redes sociais da página inicial: URLs configuráveis no painel (fb/tiktok/youtube); sem valor, apontam para a pesquisa da escola
  [['socFb','fsocFb','fsocFbL','fb','https://www.facebook.com/photo/?fbid=122117880776882391&set=pb.61576471738489.-2207520000'],['socTt','fsocTt',null,'tiktok','https://www.tiktok.com/search?q=Silver%20School'],['socYt','fsocYt',null,'youtube','https://www.youtube.com/results?search_query=Silver+School'],['socIg','fsocIg',null,'ig','https://www.instagram.com/explore/search/keyword/?q=Silver%20School']].forEach(([hero,rodape,extra,k,padrao])=>{[hero,rodape,extra].forEach(id=>{const a=id&&document.getElementById(id);if(a)a.href=d.cfg[k]||padrao})});
 }
+const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function setTab(t){T=t;$('tm').className='btn'+(t=='matricula'?' on':'');$('tv').className='btn'+(t=='visita'?' on':'');
  $('dv').style.display=t=='visita'?'grid':'none';$('sb').innerHTML=(t=='visita'?icone('cal'):icone('enviar'))+(t=='visita'?'Agendar visita':'Enviar matrícula');
- const d=$('f').elements;d.data.required=d.hora.required=t=='visita';d.data.min=new Date().toISOString().slice(0,10)}
+ const d=$('f').elements;d.data.required=d.hora.required=t=='visita';d.data.min=hojeISO()}
 function say(t,err){const m=$('msg');m.className='ok'+(err?' er':'');m.textContent=t}
 // Contacto direto: monta a mensagem do formulário para WhatsApp (+245 956 174 134) e email (mendesdelfim1998@gmail.com)
 let ultimoPedido=null; // dados da última ficha válida (para gerar o PDF mesmo após limpar o formulário)
 function resumoContacto(){
  const o=Object.fromEntries(new FormData($('f')));
+ o.nome=String(o.nome||'').trim();o.telefone=String(o.telefone||'').trim();o.email=String(o.email||'').trim();
  const linhas=[`Olá, Silver School! ${T==='visita'?'Gostaria de agendar uma visita.':'Gostaria de fazer uma matrícula.'}`,`Nome: ${o.nome||'-'}`,`Telefone: ${o.telefone||'-'}`];
  if(o.email)linhas.push('Email: '+o.email);
  if(o.curso)linhas.push('Curso: '+o.curso);
  if(T==='visita')linhas.push(`Data: ${o.data||'-'} às ${o.hora||'-'}`);
  if(o.mensagem)linhas.push('Mensagem: '+o.mensagem);
- return{o,valido:/^[0-9+()\s-]{6,40}$/.test(o.telefone||'')&&(o.nome||'').trim().length>=3,texto:linhas.join('\n')};
+ return{o,texto:linhas.join('\n')};
+}
+function errosContacto(o){
+ const erros=[];
+ if((o.nome||'').length<3)erros.push('o nome completo');
+ if(!/^[0-9+()\s-]{6,40}$/.test(o.telefone||''))erros.push('um telefone válido (números, +, espaços)');
+ if(o.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email))erros.push('um email válido');
+ if(T==='visita'&&(!/^\d{4}-\d{2}-\d{2}$/.test(o.data||'')||o.data<hojeISO()||!/^\d{2}:\d{2}$/.test(o.hora||'')))erros.push('a data (a partir de hoje) e a hora da visita');
+ return erros;
 }
 function contactoWhats(){
  const r=resumoContacto();
- if(!r.valido){say('Preencha o nome e um telefone válido para contactar por WhatsApp ou email.',1);return null}
+ const erros=errosContacto(r.o);
+ if(erros.length){say('Preencha '+erros.join(', ')+'.',1);return null}
  ultimoPedido={o:r.o,tipo:T,quando:new Date()};
  const num=String(CFG.whatsapp||'245956174134').replace(/\D/g,'')||'245956174134';
  const mail=String(CFG.email||'mendesdelfim1998@gmail.com').trim()||'mendesdelfim1998@gmail.com';
- return{url:'https://wa.me/'+num+'?text='+encodeURIComponent(r.texto),
+ return{texto:r.texto,url:'https://wa.me/'+num+'?text='+encodeURIComponent(r.texto),
   mail:'mailto:'+mail+'?subject='+encodeURIComponent((T==='visita'?'Agendamento de visita':'Matrícula')+' — Silver School')+'&body='+encodeURIComponent(r.texto)};
+}
+// Telemóvel (Android/iOS): partilha o PDF já como anexo pelo menu do sistema (WhatsApp/email)
+function fichaPdfFile(){try{return new File([gerarPdf(dadosParaPdf())],'matricula-silver-school.pdf',{type:'application/pdf'})}catch(e){return null}}
+function podePartilharFicha(file){
+ return !!(file&&navigator.share&&navigator.canShare&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')&&navigator.canShare({files:[file]}));
+}
+function partilharFicha(file,c,fallback){
+ try{
+  const p=navigator.share({files:[file],title:(T==='visita'?'Agendamento de visita':'Matrícula')+' — Silver School',text:c.texto});
+  if(p&&p.then)p.then(()=>say('Ficha pronta. Se escolheu WhatsApp ou email no menu, o PDF segue como anexo.')).catch(err=>{if(!(err&&err.name==='AbortError'))fallback()});
+ }catch(err){fallback()}
 }
 // --- PDF da ficha (gerado no navegador, sem bibliotecas): ao enviar por WhatsApp/email, descarrega primeiro o PDF para anexar ---
 function dadosParaPdf(){return ultimoPedido||{o:Object.fromEntries(new FormData($('f'))),tipo:T,quando:new Date()}}
@@ -143,8 +165,10 @@ function baixarPdfMatricula(){
  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},900);
  const m=$('msg');if(m&&m.className==='ok')m.innerHTML='Ficha em PDF descarregada (<b>matricula-silver-school.pdf</b>). Anexe esse ficheiro à conversa de WhatsApp ou ao email que vai abrir.';
 }
-$('czap').addEventListener('click',()=>{const c=contactoWhats();if(c){baixarPdfMatricula();window.open(c.url,'_blank','noopener')}});
-$('cemail').addEventListener('click',()=>{const c=contactoWhats();if(c){baixarPdfMatricula();location.href=c.mail}});
+function fallbackWhats(c){baixarPdfMatricula();window.open(c.url,'_blank','noopener')}
+function fallbackMail(c){baixarPdfMatricula();location.href=c.mail}
+$('czap').addEventListener('click',()=>{const c=contactoWhats();if(!c)return;const file=fichaPdfFile();if(podePartilharFicha(file))partilharFicha(file,c,()=>fallbackWhats(c));else fallbackWhats(c)});
+$('cemail').addEventListener('click',()=>{const c=contactoWhats();if(!c)return;const file=fichaPdfFile();if(podePartilharFicha(file))partilharFicha(file,c,()=>fallbackMail(c));else fallbackMail(c)});
 $('f').addEventListener('submit',async e=>{e.preventDefault();const f=$('f');
  if(!f.reportValidity())return;const o=Object.fromEntries(new FormData(f));o.tipo=T;$('sb').disabled=true;
  try{let r=await fetch(API('enviar'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});if(r.status===404)r=await fetch(API('enviar').endsWith('.php')?'api/enviar':'php-api/enviar.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});const j=await r.json();
@@ -167,6 +191,7 @@ window.__aLer=(()=>{
  const ui={titulo:$('capTitulo'),texto:$('capTexto'),ico:$('capIco'),count:$('capCount'),estado:$('capEstado'),prog:$('prog'),play:$('btnPlay'),vel:$('vel'),lista:$('capLista'),btnLista:$('btnCapitulos')};
  let caps=[],capIdx=0,blocoIdx=0,falando=false,pausado=false,terminado=false,token=0;
  let vel=parseFloat(localStorage.getItem('ss_vel')||'1')||1; ui.vel.value=String(vel);
+ const iOS=/iP(hone|ad|od)/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const voz=()=>{const v=speechSynthesis.getVoices(),pt=v.filter(x=>/^pt/i.test(x.lang));
   const bom=r=>pt.find(x=>r.test(x.name));
   return bom(/maria/i)||bom(/duarte/i)||bom(/google.*portug/i)||pt.find(x=>/^pt[-_]?PT/i.test(x.lang))||pt[0]||v.find(x=>x.default)||null};
@@ -225,7 +250,7 @@ window.__aLer=(()=>{
   if(caps[capIdx]&&caps[capIdx].pagina)showPage(caps[capIdx].pagina,false); // cada capítulo mostra só a sua página (com imagem)
   ui.estado.textContent='A ler…';ui.prog.style.width='0%';playIcon();
   btn.setAttribute('aria-pressed','true');const lt=$('lerTxt');if(lt)lt.textContent='Leitura em curso';
-  setTimeout(()=>{ if(meu!==token)return; // pequeno intervalo após cancel(): o Chrome pode perder a 1.ª frase
+  const iniciar=()=>{ if(meu!==token)return;
    const c=caps[capIdx];if(!c){fimCapitulo();return}
    const v=voz(),itens=[];
    if(anuncio&&caps.length>1)itens.push({texto:`Capítulo ${capIdx+1} de ${caps.length}: ${c.titulo}.`,bloco:-1});
@@ -241,7 +266,9 @@ window.__aLer=(()=>{
        if(r.top<90||r.bottom>window.innerHeight-150)bel.scrollIntoView({behavior:'smooth',block:'center'})}}};
     if(pos===itens.length-1)u.onend=u.onerror=()=>{if(meu===token)fimCapitulo()};
     speechSynthesis.speak(u);});
-  },60);
+  };
+  // iOS/Safari só inicia a voz dentro do gesto do utilizador; o Chrome precisa de um pequeno intervalo após cancel()
+  if(iOS)iniciar();else setTimeout(iniciar,60);
  }
  function montarListaSeAberta(){if(!ui.lista.hidden)montarLista()}
  function parar(){token++;speechSynthesis.cancel();falando=false;pausado=false;terminado=false;blocoIdx=0;limpar();
