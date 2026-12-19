@@ -23,7 +23,7 @@ section{padding:52px 0}h2{font-size:clamp(26px,4vw,38px);margin-bottom:22px}
 .n{border-left:4px solid var(--am);padding:4px 0 4px 16px;margin-bottom:14px}.n b{font-family:'Bricolage Grotesque'}
 form{display:grid;gap:12px;max-width:560px}label{display:grid;gap:4px;font-weight:600;font-size:15px}
 input,select,textarea{font:inherit;padding:11px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);width:100%;min-height:44px}
-.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs .btn{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}.tabs .on{background:var(--bl);color:#fff;border-color:var(--bl)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs .btn{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}.tabs .on{background:#0f6b9c;color:#fff;border-color:#0f6b9c}
 .ok{padding:12px;border-radius:8px;background:#dff3e4;color:#14532d;max-width:560px}.er{background:#fde4e4;color:#7f1d1d}
 footer{background:var(--nv);color:#c9d6e6;padding:30px 0;font-size:15px}
 #ed{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;display:none;gap:8px}

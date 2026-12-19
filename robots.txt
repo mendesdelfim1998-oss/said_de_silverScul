@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saiddesilverscul.vercel.app/sitemap.xml
